@@ -131,7 +131,7 @@ theorem shmPosition_period_eq_nat_mul (A ω φ : ℝ) (hA : A ≠ 0) (hω : 0 < 
   have hωP : 0 < ω * P := mul_pos hω hP
   have hn_pos : 0 < n := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have hn' : (n : ℝ) ≤ 0 := by exact_mod_cast hneg
     have : (n : ℝ) * (2 * Real.pi) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hn' (by positivity)
@@ -140,8 +140,9 @@ theorem shmPosition_period_eq_nat_mul (A ω φ : ℝ) (hA : A ≠ 0) (hω : 0 < 
   have hnk : ((n.toNat : ℕ) : ℝ) = (n : ℝ) := by
     exact_mod_cast Int.toNat_of_nonneg hn_pos.le
   unfold shmPeriod
-  rw [hnk, ← hn]
+  rw [hnk]
   field_simp
+  linarith
 
 /-- If `A ≠ 0` and `ω > 0`, the period `T = 2 * π / ω` is the minimal positive period of
 `x(t) = A * cos (ω * t + φ)`. -/
