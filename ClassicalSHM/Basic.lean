@@ -125,8 +125,8 @@ theorem shmPosition_period_eq_nat_mul (A ω φ : ℝ) (hA : A ≠ 0) (hω : 0 < 
     field_simp
     ring
   rw [e1, e2, Real.cos_zero, mul_one] at h0
-  have hcos : Real.cos (ω * P) = 1 := mul_left_cancel₀ hA (by rw [h0])
-  obtain ⟨n, hn⟩ := Real.cos_eq_one_iff.mp hcos
+  have hcos : Real.cos (ω * P) = 1 := mul_left_cancel₀ hA (by rw [mul_one]; exact h0)
+  obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff (ω * P)).mp hcos
   -- `n * (2 * π) = ω * P > 0`, so `n > 0`.
   have hωP : 0 < ω * P := mul_pos hω hP
   have hn_pos : 0 < n := by
