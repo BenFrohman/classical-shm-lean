@@ -1,6 +1,6 @@
-# Classical Simple Harmonic Motion Period and Frequency in Lean 4
+# Classical SHM Period and Frequency
 
-Formalization of the standard textbook relations for classical SHM:
+Lean 4 formalization of the classical simple harmonic motion relations from standard physics textbooks:
 
 \[
 T = \frac{2\pi}{\omega}, \qquad \nu = \frac{1}{T} = \frac{\omega}{2\pi}
@@ -8,15 +8,20 @@ T = \frac{2\pi}{\omega}, \qquad \nu = \frac{1}{T} = \frac{\omega}{2\pi}
 
 for the solution \( x(t) = A \cos(\omega t + \varphi) \) with \( \omega > 0 \).
 
-These are direct corollaries of the 2π-periodicity of `Real.cos` in Mathlib.
+These are direct corollaries of `Real.cos_periodic` in Mathlib.
 
-Author: Benjamin Stanley Frohman
+## Author
+
+Benjamin Stanley Frohman
+
+## License
+
+Apache-2.0
 
 ## Build
 
-```bash
-elan override set leanprover/lean4:stable
+```
 lake build
 ```
 
-Apache-2.0 licensed.
+Requires elan + Lean 4.30.0-rc1 toolchain.
