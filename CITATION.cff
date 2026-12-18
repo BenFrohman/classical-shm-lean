@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "classical-shm-lean: Lean 4 formalization of the simple harmonic motion period and frequency relations"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/BenFrohman/classical-shm-lean"
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+keywords:
+  - Lean 4
+  - Mathlib
+  - simple harmonic motion
+  - moto armonico
+  - period
+  - frequency
